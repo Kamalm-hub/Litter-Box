@@ -1,0 +1,103 @@
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #e9eef2;
+  --ink: #22303c;
+  --box-bg: #f6f1e4;
+  --box-edge: #22303c;
+  --cat: #22303c;
+  --btn-bg: #22303c;
+  --btn-ink: #f6f1e4;
+  --focus: #d1495b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161c22;
+    --ink: #e6e2d3;
+    --box-bg: #1f2830;
+    --box-edge: #e6e2d3;
+    --cat: #e6e2d3;
+    --btn-bg: #e6e2d3;
+    --btn-ink: #161c22;
+    --focus: #ff7a8a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161c22;
+  --ink: #e6e2d3;
+  --box-bg: #1f2830;
+  --box-edge: #e6e2d3;
+  --cat: #e6e2d3;
+  --btn-bg: #e6e2d3;
+  --btn-ink: #161c22;
+  --focus: #ff7a8a;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 3rem;
+}
+h1 {
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  letter-spacing: -0.04em;
+  margin: 0 0 1.5rem;
+  font-weight: 700;
+}
+.controls { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; justify-content: center; }
+button {
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--box-edge);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--ink); }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+#box {
+  position: relative;
+  width: min(100%, 640px);
+  height: 380px;
+  background: var(--box-bg);
+  border: 4px solid var(--box-edge);
+  border-radius: 4px 4px 18px 18px;
+  overflow: hidden;
+}
+.cat {
+  position: absolute;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.05;
+  white-space: pre;
+  color: var(--cat);
+  user-select: none;
+  animation: drop 0.35s ease-out;
+}
+.hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.count { margin-top: 0.75rem; opacity: 0.7; min-height: 1.4em; }
+@keyframes drop {
+  from { transform: translateY(-30px) scale(0.8); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .cat { animation: none; } }
